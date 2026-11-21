@@ -1,0 +1,86 @@
+[gd_resource type="AnimationLibrary" format=3]
+
+[sub_resource type="Animation" id="Animation_jcs6b"]
+resource_name = "idle"
+length = 2.4
+loop_mode = 1
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:Hips")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 1.2, 1, 0, 0.017452406, 0, 0.9998477, 2.4, 1, 0, 0, 0, 1)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:Spine")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, -0.017452406, 0, 0, 0.9998477, 1.2, 1, 0, 0, 0, 1, 2.4, 1, -0.017452406, 0, 0, 0.9998477)
+tracks/2/type = "rotation_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:Head")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 1.2, 1, 0, -0.026176948, 0, 0.99965733, 2.4, 1, 0, 0, 0, 1)
+tracks/3/type = "rotation_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:LeftUpperArm")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, 0, 0.80385685, -0.5948228, 0, 1.2, 1, 0, 0.81915206, -0.5735764, 0, 2.4, 1, 0, 0.80385685, -0.5948228, 0)
+tracks/4/type = "rotation_3d"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".:RightUpperArm")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = PackedFloat32Array(0, 1, 0, 0.80385685, -0.5948228, 0, 1.2, 1, 0, 0.81915206, -0.5735764, 0, 2.4, 1, 0, 0.80385685, -0.5948228, 0)
+
+[sub_resource type="Animation" id="Animation_r2qys"]
+resource_name = "turn"
+length = 2.4
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:Hips")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.45, 1, 0, 0.08159061, 0, 0.99666595, 1.05, 1, 0, 0.62932044, 0, 0.7771459, 1.75, 1, 0, 0.6133207, 0, 0.78983396, 2.4, 1, 0, 0.62932044, 0, 0.7771459)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:Spine")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, -0.017452406, 0, 0, 0.9998477, 0.45, 1, -0.015358295, 0, 0, 0.99988204, 1.05, 1, 0, 0, 0, 1, 1.75, 1, -0.0005235982, 0, 0, 0.9999999, 2.4, 1, 0, 0, 0, 1)
+tracks/2/type = "rotation_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:Head")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.45, 1, 0, 0.01256604, 0, 0.999921, 1.05, 1, 0, 0.10452847, 0, 0.9945219, 1.75, 1, 0, 0.10140357, 0, 0.9948454, 2.4, 1, 0, 0.10452847, 0, 0.9945219)
+tracks/3/type = "rotation_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:LeftUpperArm")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, 0, 0.80385685, -0.5948228, 0, 0.45, 1, 0, 0.8057216, -0.5922945, 0, 1.05, 1, 0, 0.81915206, -0.5735764, 0, 1.75, 1, 0, 0.8187013, -0.57421964, 0, 2.4, 1, 0, 0.81915206, -0.5735764, 0)
+tracks/4/type = "rotation_3d"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".:RightUpperArm")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = PackedFloat32Array(0, 1, 0, 0.80385685, -0.5948228, 0, 0.45, 1, 0, 0.8057216, -0.5922945, 0, 1.05, 1, 0, 0.81915206, -0.5735764, 0, 1.75, 1, 0, 0.8187013, -0.57421964, 0, 2.4, 1, 0, 0.81915206, -0.5735764, 0)
+
+[resource]
+_data = {
+&"idle": SubResource("Animation_jcs6b"),
+&"turn": SubResource("Animation_r2qys")
+}

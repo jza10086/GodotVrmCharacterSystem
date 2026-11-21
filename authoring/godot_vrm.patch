@@ -1,0 +1,76 @@
+--- a/addons/vrm/node_constraint/bone_node_constraint.gd
++++ b/addons/vrm/node_constraint/bone_node_constraint.gd
+@@ -67,6 +67,11 @@
+ var target_bone: int = -1
+ 
+ var same_skeleton: bool
++
++
++func _init() -> void:
++	# Resolved bone references belong to one avatar instance.
++	resource_local_to_scene = true
+ 
+ 
+ func set_node_references_from_paths(applier: Node) -> void:
+@@ -107,23 +112,29 @@
+ func evaluate_aim() -> void:
+ 	if source_node == null or target_node == null:
+ 		return
+-	var source_global_transform: Transform3D = _get_source_global_transform() # * source_node.get_bone_pose(source_bone).affine_inverse() * Transform3D(source_node.get_bone_rest(source_bone).basis, Vector3())
+-	var target_global_transform: Transform3D = _get_target_global_transform() * target_node.get_bone_pose(target_bone).affine_inverse() # * Transform3D(target_node.get_bone_rest(target_bone).basis, Vector3())
+-	var target_rest_transform: Transform3D = target_node.get_bone_rest(target_bone) # .basis.get_rotation_quaternion()
+-	# var relative_source_transform: Transform3D = target_rest_transform.affine_inverse() * target_global_transform.affine_inverse() * source_global_transform * source_rest_transform
+-	var relative_source_transform: Transform3D = target_global_transform.affine_inverse() * source_global_transform * source_rest_transform
+-	var rest_dir: Vector3 = _aim_get_rest_direction(target_rest_transform.basis) # Basis(target_rest_rotation))
+-	#if source_bone_name == 'LeftHand':
+-	#	print(relative_source_transform.origin.normalized()) # print(source_node.get_bone_pose(source_bone).origin)
+-	#  - target_rest_rotation * target_rest_transform.origin
+-	var aim_dir: Vector3 = (relative_source_transform.origin - target_rest_origin).normalized() # target_global_transform.origin.direction_to(source_global_transform.origin)
+-	#if rest_dir.is_zero_approx() or aim_dir.is_zero_approx():
+-	#	return
+-	var arc := Quaternion(rest_dir, aim_dir).normalized()
+-	#if source_bone_name == 'LeftHand':
+-	#	print(str(rest_dir)+","+str(aim_dir))#print(arc.get_euler())
+-	#_set_weighted_global_target_rotation(arc)
+-	target_node.set_bone_pose_rotation(target_bone, target_rest_transform.basis.get_rotation_quaternion() * arc) # * arc) #  * arc)
++	# Solve in the target parent's posed space. Bone retargeting changes the
++	# local frame, so carry the authored aim axis into the new rest frame.
++	var target_local: Transform3D = target_node.transform
++	var rest: Quaternion = target_rest_rotation
++	var axis: Vector3 = _aim_get_rest_direction(Basis.IDENTITY)
++	if target_bone != -1:
++		var skeleton: Skeleton3D = target_node as Skeleton3D
++		target_local = skeleton.get_bone_pose(target_bone)
++		rest = skeleton.get_bone_rest(target_bone).basis.get_rotation_quaternion()
++		if skeleton.has_meta("vrm_pose_diffs"):
++			var rest_diffs: Array = skeleton.get_meta("vrm_pose_diffs")
++			axis = rest_diffs[target_bone] * axis
++	var target_global: Transform3D = _get_target_global_transform()
++	var parent: Transform3D = target_global * target_local.affine_inverse()
++	var direction: Vector3 = parent.basis.inverse() * (_get_source_global_transform().origin - target_global.origin)
++	if direction.is_zero_approx():
++		return
++	var arc: Quaternion = Quaternion((rest * axis).normalized(), direction.normalized())
++	var rotation: Quaternion = Quaternion.IDENTITY.slerp(arc, weight) * rest
++	if target_bone == -1:
++		target_node.quaternion = rotation
++	else:
++		(target_node as Skeleton3D).set_bone_pose_rotation(target_bone, rotation)
+ 
+ 
+ func evaluate_roll() -> void:
+--- a/addons/vrm/vrm_meta.gd
++++ b/addons/vrm/vrm_meta.gd
+@@ -21,6 +21,12 @@
+ 	get:
+ 		return ",".join(authors)
+ 	set(value):
++		# Imported scenes also serialize this display alias after the authoritative array.
++		if value == ",".join(authors):
++			return
++		# The exported display alias is serialized after the authors array.
++		if value == ",".join(authors):
++			return
+ 		authors = PackedStringArray() if value.is_empty() else value.split(",")
+ 
+ # Contact Information of VRM model author
