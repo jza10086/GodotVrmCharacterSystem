@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://games/assets/GP_vrm_character_system/vrm_player.gd" id="player"]
+[ext_resource type="PackedScene" path="res://games/assets/GP_vrm_character_system/vrm_character.tscn" id="avatar"]
+
+[sub_resource type="CapsuleShape3D" id="Capsule"]
+radius = 0.28
+height = 1.75
+
+[node name="VrmPlayer" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 1
+floor_snap_length = 0.14
+script = ExtResource("player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.875, 0)
+shape = SubResource("Capsule")
+
+[node name="Character" parent="." instance=ExtResource("avatar")]
+unique_name_in_owner = true
+rotation = Vector3(0, 3.141593, 0)

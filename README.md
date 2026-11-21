@@ -13,3 +13,9 @@ git apply games/assets/GP_vrm_character_system/authoring/godot_vrm.patch
 将 `vrm_character.tscn` 实例化到自己的 3D 场景即可显示默认模型。要使用其他 VRM 1.0 人物，将其拖入工程，导入后在角色实例的 `avatar_scene` 指定该资源。编辑器导入负责解析人形骨架、表情、材质、弹簧链和模型碰撞体。模型作者决定可用的表情和物理链。
 
 角色就绪后可读取 `metadata.title`、`metadata.authors`、`metadata.humanoid_bone_mapping`、`skeleton` 以及 `expressions.get_animation_list()`。调用 `play_motion(&"turn")` 或 `play_motion(&"idle")` 切换身体动作。`motions` 可换成自己的 AnimationLibrary，轨道相对于标准人形骨架，例如 `.:Hips`。表情沿用导入模型的 AnimationPlayer。示例模型授权见 [ASSET_LICENSES.md](ASSET_LICENSES.md)。
+
+## 玩家与第三人称相机
+
+实例化 `vrm_player.tscn`，通过 `set_motion_input(world_direction, sprint, jump_pressed)` 提交世界 X/Z 平面方向、冲刺保持和跳跃按下沿。角色使用胶囊碰撞、地面加减速、空中转向和短暂的跳跃缓冲。
+
+本地相机实例使用 `orbit_camera.tscn`，入树前将 `target` 指向玩家，输入端可调用 `orbit` 和 `zoom`。联网时房主模拟碰撞，远端关闭玩家物理处理，通过 `apply_replica_pose(position, heading, speed, grounded, delta)` 插值并选择本地动作。正式接入见小游戏 GP_vrm_glass_bridge。

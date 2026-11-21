@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://games/assets/GP_vrm_character_system/orbit_camera.gd" id="script"]
+
+[node name="OrbitCamera" type="Node3D"]
+script = ExtResource("script")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="."]
+spring_length = 4.1
+collision_mask = 1
+margin = 0.12
+
+[node name="Camera3D" type="Camera3D" parent="SpringArm3D"]
+current = true
+fov = 65.0
