@@ -1,7 +1,7 @@
 {
   "id": "GP_vrm_character_system",
   "kind": "assets",
-  "package_version": "0.1.0",
+  "package_version": "0.1.1",
   "framework_version": "0.6.0",
   "remark": "VRM 人形模型、操控、第三人称相机、动作和弹簧骨骼。",
   "supported_languages": [

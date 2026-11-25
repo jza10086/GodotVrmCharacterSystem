@@ -1,4 +1,4 @@
-[gd_resource type="AnimationLibrary" format=3]
+[gd_resource type="AnimationLibrary" format=3 uid="uid://b5d408x6r348u"]
 
 [sub_resource type="Animation" id="Animation_jcs6b"]
 resource_name = "idle"
@@ -31,14 +31,14 @@ tracks/3/enabled = true
 tracks/3/path = NodePath(".:LeftUpperArm")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
-tracks/3/keys = PackedFloat32Array(0, 1, 0, 0.80385685, -0.5948228, 0, 1.2, 1, 0, 0.81915206, -0.5735764, 0, 2.4, 1, 0, 0.80385685, -0.5948228, 0)
+tracks/3/keys = PackedFloat32Array(0, 1, 0, 0.80385685, 0.5948228, 0, 1.2, 1, 0, 0.81915206, 0.5735764, 0, 2.4, 1, 0, 0.80385685, 0.5948228, 0)
 tracks/4/type = "rotation_3d"
 tracks/4/imported = false
 tracks/4/enabled = true
 tracks/4/path = NodePath(".:RightUpperArm")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
-tracks/4/keys = PackedFloat32Array(0, 1, 0, 0.80385685, -0.5948228, 0, 1.2, 1, 0, 0.81915206, -0.5735764, 0, 2.4, 1, 0, 0.80385685, -0.5948228, 0)
+tracks/4/keys = PackedFloat32Array(0, 1, 0, 0.80385685, 0.5948228, 0, 1.2, 1, 0, 0.81915206, 0.5735764, 0, 2.4, 1, 0, 0.80385685, 0.5948228, 0)
 
 [sub_resource type="Animation" id="Animation_r2qys"]
 resource_name = "turn"
@@ -70,14 +70,14 @@ tracks/3/enabled = true
 tracks/3/path = NodePath(".:LeftUpperArm")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
-tracks/3/keys = PackedFloat32Array(0, 1, 0, 0.80385685, -0.5948228, 0, 0.45, 1, 0, 0.8057216, -0.5922945, 0, 1.05, 1, 0, 0.81915206, -0.5735764, 0, 1.75, 1, 0, 0.8187013, -0.57421964, 0, 2.4, 1, 0, 0.81915206, -0.5735764, 0)
+tracks/3/keys = PackedFloat32Array(0, 1, 0, 0.80385685, 0.5948228, 0, 0.45, 1, 0, 0.8057216, 0.5922945, 0, 1.05, 1, 0, 0.81915206, 0.5735764, 0, 1.75, 1, 0, 0.8187013, 0.57421964, 0, 2.4, 1, 0, 0.81915206, 0.5735764, 0)
 tracks/4/type = "rotation_3d"
 tracks/4/imported = false
 tracks/4/enabled = true
 tracks/4/path = NodePath(".:RightUpperArm")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
-tracks/4/keys = PackedFloat32Array(0, 1, 0, 0.80385685, -0.5948228, 0, 0.45, 1, 0, 0.8057216, -0.5922945, 0, 1.05, 1, 0, 0.81915206, -0.5735764, 0, 1.75, 1, 0, 0.8187013, -0.57421964, 0, 2.4, 1, 0, 0.81915206, -0.5735764, 0)
+tracks/4/keys = PackedFloat32Array(0, 1, 0, 0.80385685, 0.5948228, 0, 0.45, 1, 0, 0.8057216, 0.5922945, 0, 1.05, 1, 0, 0.81915206, 0.5735764, 0, 1.75, 1, 0, 0.8187013, 0.57421964, 0, 2.4, 1, 0, 0.81915206, 0.5735764, 0)
 
 [resource]
 _data = {
