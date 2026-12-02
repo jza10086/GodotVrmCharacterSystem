@@ -1,8 +1,8 @@
 extends CharacterBody3D
 ## A collision-driven VRM actor. The caller supplies horizontal input in world space.
 ## Call apply_replica_pose on remote actors with their physics processing disabled.
-const VrmCharacter = preload("res://games/assets/GP_vrm_character_system/vrm_character.gd")
-const LOCOMOTION: AnimationLibrary = preload("res://games/assets/GP_vrm_character_system/animations/locomotion.tres")
+const VrmCharacter = preload("res://games/assets/TGP_vrm_character_system/vrm_character.gd")
+const LOCOMOTION: AnimationLibrary = preload("res://games/assets/TGP_vrm_character_system/animations/locomotion.tres")
 signal respawned
 
 @export var run_speed: float = 4.8

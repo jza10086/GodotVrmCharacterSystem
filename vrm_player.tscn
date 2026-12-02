@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://games/assets/GP_vrm_character_system/vrm_player.gd" id="player"]
-[ext_resource type="PackedScene" path="res://games/assets/GP_vrm_character_system/vrm_character.tscn" id="avatar"]
+[ext_resource type="Script" path="res://games/assets/TGP_vrm_character_system/vrm_player.gd" id="player"]
+[ext_resource type="PackedScene" path="res://games/assets/TGP_vrm_character_system/vrm_character.tscn" id="avatar"]
 
 [sub_resource type="CapsuleShape3D" id="Capsule"]
 radius = 0.28

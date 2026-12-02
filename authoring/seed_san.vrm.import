@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c51qug35s7kh6"
-path="res://.godot/imported/seed_san.vrm-c3436228e9e149688658700da68ce7b2.scn"
+path="res://.godot/imported/seed_san.vrm-448c514aaa7d500fafcfdbdb3bc38280.scn"
 
 [deps]
 
-source_file="res://games/assets/GP_vrm_character_system/authoring/seed_san.vrm"
-dest_files=["res://.godot/imported/seed_san.vrm-c3436228e9e149688658700da68ce7b2.scn"]
+source_file="res://games/assets/TGP_vrm_character_system/authoring/seed_san.vrm"
+dest_files=["res://.godot/imported/seed_san.vrm-448c514aaa7d500fafcfdbdb3bc38280.scn"]
 
 [params]
 

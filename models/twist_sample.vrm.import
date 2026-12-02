@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://htk8c1j8ebin"
-path="res://.godot/imported/twist_sample.vrm-4298481bca23cdd8a3a3062c147625e2.scn"
+path="res://.godot/imported/twist_sample.vrm-7284de12bc3e847f9afcacbbc2b36b7b.scn"
 
 [deps]
 
-source_file="res://games/assets/GP_vrm_character_system/models/twist_sample.vrm"
-dest_files=["res://.godot/imported/twist_sample.vrm-4298481bca23cdd8a3a3062c147625e2.scn"]
+source_file="res://games/assets/TGP_vrm_character_system/models/twist_sample.vrm"
+dest_files=["res://.godot/imported/twist_sample.vrm-7284de12bc3e847f9afcacbbc2b36b7b.scn"]
 
 [params]
 
